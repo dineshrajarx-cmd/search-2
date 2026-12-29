@@ -1,0 +1,98 @@
+[
+  {
+    "id": "01",
+    "category": "GEO",
+    "title": "Does AI recommend your competitor?",
+    "hook": "ChatGPT unga competitor-ah recommend pannuthu, unga brand-ah illa na enna check pannuveenga?",
+    "goal": "Authority / service interest",
+    "validation": "Test a defined query; inspect cited sources; compare brand information and evidence. Results vary by query and session."
+  },
+  {
+    "id": "02",
+    "category": "Search behaviour",
+    "title": "Rank #1, but fewer clicks?",
+    "hook": "Google-la position improve aaguthu. Aana clicks kuraiyuthu. Idhu epdi possible?",
+    "goal": "Authority",
+    "validation": "Compare impressions, CTR, query mix and SERP changes; use actual Search Console data if available."
+  },
+  {
+    "id": "03",
+    "category": "AI Search",
+    "title": "One question, three AI engines",
+    "hook": "Ore question-ah ChatGPT, Gemini, Perplexity kitta ketta enna difference irukkum?",
+    "goal": "Discovery",
+    "validation": "Same prompt; record date and settings; compare answers and citations without declaring a universal winner."
+  },
+  {
+    "id": "04",
+    "category": "Business",
+    "title": "More traffic, fewer enquiries",
+    "hook": "Traffic increase aagurathu business growth-nu arthama?",
+    "goal": "Service leads",
+    "validation": "Search intent, landing page relevance, conversion tracking; no fictional results."
+  },
+  {
+    "id": "05",
+    "category": "GEO",
+    "title": "Backlinks vs brand mentions",
+    "hook": "AI search era-la backlinks mattum focus pannina enna miss pannuvom?",
+    "goal": "Authority",
+    "validation": "Explain distinction; evidence quality; avoid claiming mentions guarantee AI citations."
+  },
+  {
+    "id": "06",
+    "category": "Technical SEO",
+    "title": "The wrong page ranks",
+    "hook": "Neenga optimise panna page-ku badhila vera page rank aagutha?",
+    "goal": "Authority",
+    "validation": "Diagnose query/page patterns, intent overlap and internal linking before changes."
+  },
+  {
+    "id": "07",
+    "category": "AI content",
+    "title": "100 AI articles or 10 expert articles?",
+    "hook": "100 AI blogs publish panratha vida 10 useful blogs better-ah irukkuma?",
+    "goal": "Discovery",
+    "validation": "Design a fair experiment; define quality, resources and outcomes; no invented winner."
+  },
+  {
+    "id": "08",
+    "category": "Business",
+    "title": "SEO reports that hide business outcomes",
+    "hook": "SEO report-la green arrows neraya irukku. Aana leads enga?",
+    "goal": "Service leads",
+    "validation": "Distinguish ranking, qualified traffic and conversion; agree business metrics."
+  },
+  {
+    "id": "09",
+    "category": "Updates",
+    "title": "The algorithm update checklist",
+    "hook": "Google update vandha udane website full-ah change panna venduma?",
+    "goal": "Authority",
+    "validation": "Verify official update, compare date ranges, isolate causes; avoid panic edits."
+  },
+  {
+    "id": "10",
+    "category": "Career",
+    "title": "SEO skills beyond keywords",
+    "hook": "AI era-la SEO professional-ku keyword research mattum therinja pothuma?",
+    "goal": "Course interest",
+    "validation": "Technical diagnosis, analytics, experimentation, communication; confirm course syllabus before linking."
+  },
+  {
+    "id": "11",
+    "category": "GEO",
+    "title": "AI citations vs actual traffic",
+    "hook": "AI answer-la unga website cite aaguthu. Adhu traffic-ah convert aagudha?",
+    "goal": "Authority",
+    "validation": "Separate mentions, citations, referral visits and conversions; explain measurement limits."
+  },
+  {
+    "id": "12",
+    "category": "Local SEO",
+    "title": "Local discovery across platforms",
+    "hook": "Unga local business-ah customers Google-la mattum thaan discover panrangala?",
+    "goal": "Service interest",
+    "validation": "Compare discovery paths; consistent business details; measure enquiries; avoid platform ranking guarantees."
+  }
+]

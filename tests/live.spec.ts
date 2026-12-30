@@ -154,6 +154,18 @@ test("owner controls an independent viewer and stale or unauthorized writes fail
         })
       ).status(),
     ).toBe(400);
+    const huge = await request.patch("/api/sessions", {
+      headers: owner.headers,
+      data: { ...change, extra: "x".repeat(17000) },
+    });
+    expect(huge.status()).toBe(413);
+    const anonymous = createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    );
+    expect(
+      (await anonymous.from("presentation_sessions").select("id")).error,
+    ).toBeTruthy();
     const invalid = await owner.db.rpc("save_search_session", {
       p_id: id,
       p_revision: current.revision,

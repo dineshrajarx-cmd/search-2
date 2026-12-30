@@ -67,3 +67,11 @@ Before sharing the production link, check the email provider, owner sign-in, mig
 - `tests/` — reducer, responsive browser and live integration suites
 
 Polling is the V1 sync transport. Voting, reactions, a live cursor and WebSocket broadcast are deferred. No external accounts or Vercel deployment were created by this implementation.
+
+## Implementation verification status
+
+The production build, ESLint, TypeScript and all five reducer tests passed. All five standalone Playwright tests passed against the production server, covering 360px, 768px and 1440px widths, chapter interactions, notes, reset, keyboard navigation and reduced motion. The mobile cover was also inspected visually and its clipping issue corrected.
+
+Live integration remains unverified. Starting the local Supabase stack failed while extracting its Postgres image because Docker exhausted available storage. A smaller embedded Postgres distribution lacks the required pg_jsonschema extension and cannot verify this migration as supplied. No hosted Supabase credentials were available. The database migration, Auth/RLS behavior and real cross-device synchronization therefore require the live integration check above before production use. The automated live suite is included and skips when test accounts are absent.
+
+No Vercel deployment has been performed. The implementation uses polling and defers optional voting, reactions and live cursor features.

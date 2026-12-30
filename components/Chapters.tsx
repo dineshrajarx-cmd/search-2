@@ -74,11 +74,9 @@ const week = [
   "SEO skills beyond keywords",
 ];
 export function Cover({
-  entry,
   begin,
   view,
 }: {
-  entry: boolean;
   begin: () => void;
   view: boolean;
 }) {
@@ -111,11 +109,7 @@ export function Cover({
             <button className="primary" onClick={begin}>
               Begin experience <ArrowRight size={18} />
             </button>
-            {entry && (
-              <a className="textlink" href="/presenter">
-                Presenter entry <ArrowUpRight size={14} />
-              </a>
-            )}
+
           </div>
         )}
       </div>
@@ -174,7 +168,7 @@ export default function Chapters({
   }
   switch (s.chapter) {
     case 0:
-      return <Cover entry={false} view={view} begin={() => act({ go: 1 })} />;
+      return <Cover view={view} begin={() => act({ go: 1 })} />;
     case 1:
       return (
         <>

@@ -77,11 +77,7 @@ test("keyboard, notes, reset, map and missing setup", async ({ page }) => {
   await expect(
     page.getByText("Business owners", { exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
-  await page.goto("/presenter");
-  await expect(page.getByRole("heading")).toContainText("Presenter setup");
-  await page.goto("/live/bad");
-  await expect(page.getByRole("heading")).toHaveText("Invalid audience link");
-  expect((await page.request.get("/api/live/bad")).status()).toBe(400);
+
 });
 
 test("remaining chapter reveals and full reset", async ({ page }) => {

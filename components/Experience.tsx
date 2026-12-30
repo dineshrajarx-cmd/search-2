@@ -6,11 +6,8 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
-  Check,
-  Copy,
   Grid2X2,
   Maximize,
-  LogOut,
   RotateCcw,
   ScanSearch,
   SlidersHorizontal,
@@ -31,14 +28,12 @@ export function Brand() {
   );
 }
 type Props = {
-  mode: "entry" | "demo" | "presenter" | "viewer";
+  mode: "entry" | "demo";
   state?: State;
   update?: (a: Action) => void;
   notes?: string[];
   status?: string;
   busy?: boolean;
-  link?: string;
-  signOut?: () => void;
 };
 export default function Experience({
   mode,
@@ -47,8 +42,6 @@ export default function Experience({
   notes,
   status,
   busy = false,
-  link,
-  signOut,
 }: Props) {
   const router = useRouter();
   const [local, save] = useState(initial),
@@ -59,7 +52,7 @@ export default function Experience({
     main = useRef<HTMLElement>(null);
   const s = state ?? local,
     n = s.chapter,
-    view = mode === "viewer",
+    view = false,
     entry = mode === "entry",
     dark = n === 2 || n === 12;
   const act = (a: Action) => {
@@ -108,14 +101,6 @@ export default function Experience({
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   });
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(link!);
-      copyState("Copied audience link");
-    } catch {
-      copyState(link!);
-    }
-  }
   return (
     <div className={"shell " + (dark ? "dark" : "")}>
       <header>
@@ -126,7 +111,7 @@ export default function Experience({
         <div className="headtools">
           {!entry && (
             <span className="mode" role="status">
-              {status ?? "Demo"}
+              {status ?? "Explore"}
             </span>
           )}
           {!view && (
@@ -157,7 +142,6 @@ export default function Experience({
           </div>
           {entry ? (
             <Cover
-              entry
               begin={() => router.push("/demo?chapter=1")}
               view={false}
             />
@@ -300,20 +284,6 @@ export default function Experience({
                   <RotateCcw /> Reset experience
                 </button>
               </>
-            )}
-            {link && (
-              <>
-                <button onClick={copy}>
-                  {copied.startsWith("Copied") ? <Check /> : <Copy />} Copy
-                  audience link
-                </button>
-                <small>Anyone with the link can view this session.</small>
-              </>
-            )}
-            {signOut && (
-              <button disabled={busy} onClick={signOut}>
-                <LogOut /> Sign out
-              </button>
             )}
             <span role="status">{copied}</span>
           </div>
